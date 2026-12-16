@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0f1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>3D Cube — protótipo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage"></div>
+    <div id="fx"></div>
+
+    <header id="hud">
+      <div class="stat"><span class="label">Pontos</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">Nível</span><span id="level" class="value">1</span></div>
+      <div class="stat"><span class="label">Recorde</span><span id="best" class="value">0</span></div>
+      <button id="btnPause" class="icon-btn" aria-label="Pausar">❚❚</button>
+    </header>
+    <div id="subhud"><span id="combo"></span><span id="grayStatus"></span></div>
+
+    <div id="banner" class="banner"></div>
+
+    <footer id="footer">
+      <span id="hint">Deslize para girar o núcleo</span>
+      <button id="btnDebug" class="chip">Lógica / ajustes</button>
+    </footer>
+
+    <aside id="debug" class="hidden">
+      <div class="dhead">
+        <b>Estado lógico</b>
+        <button id="btnForceGray" class="chip small">Forçar cubo cinza</button>
+      </div>
+      <div id="dbgState"></div>
+      <div class="dhead"><b>Parâmetros</b><small>aplicar reinicia a partida</small></div>
+      <div id="dbgSettings"></div>
+      <div class="dbtns">
+        <button id="btnApply" class="btn primary small">Aplicar e reiniciar</button>
+        <button id="btnDefaults" class="btn small">Restaurar padrão</button>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay hidden"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
